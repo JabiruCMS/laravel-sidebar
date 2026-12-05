@@ -36,6 +36,23 @@ trait CacheableTrait
         }
     }
 
+    public function __serialize(): array
+    {
+        $cacheables = [];
+        foreach ($this->getCacheables() as $cacheable) {
+            $cacheables[$cacheable] = $this->{$cacheable};
+        }
+
+        return $cacheables;
+    }
+
+    public function __unserialize(array $data): void
+    {
+        foreach ($data as $key => $value) {
+            $this->{$key} = $value;
+        }
+    }
+
     /**
      * @return array
      */
